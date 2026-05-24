@@ -291,7 +291,10 @@ const Signup = () => {
                     autoComplete="new-password"
                     className="input-field pr-10"
                     placeholder="Create a strong password"
-                    onChange={handlePasswordChange}
+                    {...register("password", {
+                      required: "Password is required",
+                      onChange: handlePasswordChange,
+                    })}
                   />
                   <button
                     type="button"
