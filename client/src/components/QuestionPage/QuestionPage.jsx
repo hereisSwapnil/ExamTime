@@ -1,5 +1,4 @@
 import React, { useContext, useState, useEffect } from "react";
-import Navbar from "../Navbar/Navbar";
 import { Loader, ButtonLoader } from "../Loader/Loader";
 import { useNavigate } from "react-router";
 import { UserContext } from "../../Context/UserContext";
@@ -61,7 +60,7 @@ const QuestionPage = () => {
 
   return (
     <>
-      <div className="bg-gradient-to-br from-gray-50 via-white to-indigo-50 min-h-screen py-12">
+      <div className="bg-gradient-to-br from-gray-50 via-white to-indigo-50 h-full py-12">
         <div className="flex items-center justify-center">
           <div className="mx-auto w-full max-w-2xl">
             <div className="card p-8">
