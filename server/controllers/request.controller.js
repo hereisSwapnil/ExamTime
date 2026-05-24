@@ -27,7 +27,7 @@ const addRequest = wrapAsync(async (req, res) => {
 
 const getRequests = wrapAsync(async (req, res) => {
   try {
-    const requests = await Request.find({}).populate("author");
+    const requests = await Request.find({}).populate("author", "username userPhoto");
     res.status(201).json(requests);
   } catch (error) {
     console.error(error);
