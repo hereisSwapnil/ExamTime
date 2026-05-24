@@ -27,7 +27,7 @@ const askQuestion = wrapAsync(async (req, res) => {
 
 const getQuestion = wrapAsync(async (req, res) => {
   try {
-    const questions = await Question.find({}).populate("author");
+    const questions = await Question.find({}).populate("author", "username userPhoto");
     res.status(201).json(questions);
   } catch (error) {
     console.error(error);

@@ -12,7 +12,7 @@ const searchNotes = wrapAsync(async (req, res) => {
     };
     const notes = await Note.find(query.search ? searchFilter : null)
       .populate("subject")
-      .populate("author")
+      .populate("author", "username userPhoto")
       .exec();
     res.status(200).json(notes);
   } catch (error) {
@@ -195,7 +195,7 @@ const getBookMarkedNotesByUser = async (req, res) => {
     const user = await User.findById(userId)
       .populate({
         path: "bookMarkedNotes",
-        populate: [{ path: "author" }, { path: "subject" }],
+        populate: [{ path: "author", select: "username userPhoto" }, { path: "subject" }],
       })
       .select("-password")
       .exec();
@@ -223,7 +223,7 @@ const getSpecificNotesController = async (req, res) => {
       year: parseInt(year),
       semester: semester,
       subject: subject,
-    }).populate("author");
+    }).populate("author", "username userPhoto");
     if (notes.length === 0) {
       return res
         .status(404)
