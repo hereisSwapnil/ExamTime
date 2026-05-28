@@ -16,8 +16,6 @@ const verifyToken = (req, res, next) => {
     if (err) {
       res.status(403).send("Token is not valid");
     }
-    // if()
-    console.log(data);
     req.user = data;
     next();
   });

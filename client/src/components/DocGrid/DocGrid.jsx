@@ -40,8 +40,6 @@ const DocGrid = () => {
   const { user, getUser } = useContext(UserContext);
   const langKey = useSelector((store) => store.config.lang);
 
-  console.log(user);
-
   const [notes, setNotes] = useState([]);
 
   const handleNoteClick = (note) => {

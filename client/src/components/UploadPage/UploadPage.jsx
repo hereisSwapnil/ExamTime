@@ -79,7 +79,7 @@ const UploadPage = () => {
       });
       setAddSubject_("");
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -227,7 +227,7 @@ const UploadPage = () => {
         `${import.meta.env.VITE_BASE_URL}/request/delete/${requestId}`,
         config
       );
-      console.log(`Request with ID ${requestId} deleted successfully.`);
+
     } catch (error) {
       console.error(`Error deleting request with ID ${requestId}:`, error);
     }

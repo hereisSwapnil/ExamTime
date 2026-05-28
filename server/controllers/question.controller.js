@@ -40,12 +40,12 @@ const getQuestion = wrapAsync(async (req, res) => {
 const deleteQuestion = wrapAsync(async (req, res) => {
   try {
     const questionId = req.params.questionId;
-    const deletedQuestion = await Request.findByIdAndDelete(questionId);
+    const deletedQuestion = await Question.findByIdAndDelete(questionId);
     if (!deletedQuestion) {
       return res.status(404).json({ message: "Question not found" });
     }
     res.status(200).json({ message: "Question deleted successfully" });
-  } catch {
+  } catch (error) {
     console.error(error);
     res
       .status(500)

@@ -61,7 +61,7 @@ const registerUser = wrapAsync(async (req, res) => {
       .status(200)
       .json({ user: registeredUser, token, message: "Check for OTP" });
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
     res.status(400).json({
       message: "Register failed",
       error: error.message,
@@ -107,14 +107,13 @@ const verifyOtp = wrapAsync(async (req, res) => {
         });
       }
     } else {
-      console.log("User not found");
       return res.status(404).json({
         message: "User not found",
         success: false,
       });
     }
   } catch (error) {
-    console.log(error);
+    console.error(error);
     return res.status(500).json({
       success: false,
       message: "Internal Server Error",
@@ -185,7 +184,6 @@ const getUser = wrapAsync(async (req, res) => {
   const token =
     req.cookies.token ||
     (req.headers.authorization && req.headers.authorization.split(" ")[1]);
-  console.log(token);
   if (!token) {
     return res.status(401).json({
       message: "Unauthorized",
@@ -203,7 +201,6 @@ const getUser = wrapAsync(async (req, res) => {
     try {
       // Assuming you have a User model with findById method
       const user = await User.findById(decoded._id).select("-password");
-      console.log(user);
       if (!user) {
         return res.status(404).json({
           message: "User not found",
@@ -281,7 +278,6 @@ const vefifyPasswordOtp = async (req, res) => {
     if (user.otp == otp) {
       user.isVerified = true;
       const updated = await user.save();
-      console.log(updated);
       await User.updateOne({ email: email }, { $set: { otp: otp } });
       return res.status(200).json({
         message: "OTP verified successfully",
@@ -310,7 +306,6 @@ const updatePassword = async (req, res) => {
         message: "Invalid attempt, please try again",
       });
     }
-    console.log(user.isVerified);
     if (user.isVerified == false) {
       return res.status(400).json({
         message: "OTP not verified",
